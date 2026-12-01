@@ -1,0 +1,24 @@
+{
+  "urlConsumo": "https://example.org/consumos.json",
+  "contrato": {
+    "potenciaPuntaKw": 4.6,
+    "potenciaValleKw": 4.6
+  },
+  "pesosPerfilTipico": [
+    1.5, 1.2, 1.0, 1.0, 1.2, 2.0, 3.0, 3.5,
+    3.5, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.5,
+    4.0, 5.0, 6.0, 7.0, 7.0, 6.0, 5.0, 3.6
+  ],
+  "tarifas": [
+    {
+      "vigenciaDesde": "2026-01-01",
+      "vigenciaHasta": "2026-12-31",
+      "precioPotenciaPuntaEurKwAnio": 27.704413,
+      "precioPotenciaValleEurKwAnio": 0.725423,
+      "margenComercializacionEurKwAnio": 0.0,
+      "alquilerContadorEurDia": 0.02667,
+      "impuestoElectricidad": 0.0511269632,
+      "iva": 0.21
+    }
+  ]
+}
