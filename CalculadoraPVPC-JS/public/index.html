@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora PVPC por horas (ESIOS)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">ESIOS / PVPC 2.0TD</p>
+      <h1>Calculadora de coste PVPC por horas</h1>
+      <p class="lead">
+        Carga un CSV con el consumo por hora, consulta los precios horarios de ESIOS
+        y calcula el coste PVPC de la energía (sin potencia, impuestos ni alquiler).
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>1. Cargar consumo (CSV)</h2>
+      <p class="hint">
+        Formato flexible. Acepta el formato del profesor: <code>fecha_hora,consumo_kwh</code>
+        (ej. <code>2026-01-01T00:00:00+01:00,0.21</code>). También admite
+        <code>fecha;hora;consumo_kwh</code>, separador <code>,</code>/<code>;</code>/tabulador y decimal con coma o punto.
+      </p>
+
+      <div class="controls">
+        <label class="file-label">
+          <span>Archivo CSV</span>
+          <input id="csvFile" type="file" accept=".csv,text/csv,text/plain">
+        </label>
+        <div class="actions">
+          <button id="btnEjemplo" type="button" class="secondary">Cargar CSV de ejemplo</button>
+          <button id="btnCalcular" type="button" class="primary">Calcular con ESIOS</button>
+        </div>
+      </div>
+
+      <label class="textarea-label" for="csvText">Contenido CSV (puedes pegarlo o editarlo)</label>
+      <textarea id="csvText" rows="10" spellcheck="false" placeholder="fecha;hora;consumo_kwh&#10;2026-05-01;0;0,123&#10;2026-05-01;1;0,098"></textarea>
+      <p id="fileInfo" class="meta"></p>
+    </section>
+
+    <section id="statusBox" class="status" aria-live="polite"></section>
+
+    <section class="card">
+      <h2>2. Resumen</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span class="label">Periodo</span>
+          <strong id="resPeriodo">-</strong>
+        </div>
+        <div class="summary-item">
+          <span class="label">Horas calculadas</span>
+          <strong id="resHoras">-</strong>
+        </div>
+        <div class="summary-item">
+          <span class="label">Consumo total</span>
+          <strong id="resConsumo">-</strong>
+        </div>
+        <div class="summary-item total">
+          <span class="label">Total PVPC (energía)</span>
+          <strong id="resTotal">-</strong>
+        </div>
+        <div class="summary-item">
+          <span class="label">Precio medio ponderado</span>
+          <strong id="resMedio">-</strong>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Nota: se calcula solo el coste de energía PVPC (precio horario ESIOS × kWh).
+        No incluye potencia, impuesto eléctrico, alquiler de contador, IVA ni otros conceptos.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="table-header">
+        <h2>3. Detalle por día</h2>
+        <button id="btnDescargar" type="button" class="secondary" disabled>Descargar detalle CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Horas</th>
+              <th>Consumo (kWh)</th>
+              <th>Coste PVPC (€)</th>
+              <th>Precio medio (€/kWh)</th>
+            </tr>
+          </thead>
+          <tbody id="tablaDias">
+            <tr><td colspan="5" class="empty">Sin datos todavía.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Detalle por hora</h2>
+      <p class="hint">Se muestra después del cálculo. Si hay muchas filas, desplázate dentro de la tabla.</p>
+      <div class="table-wrap table-wrap-tall">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Consumo (kWh)</th>
+              <th>Precio ESIOS (€/kWh)</th>
+              <th>Coste hora (€)</th>
+            </tr>
+          </thead>
+          <tbody id="tablaHoras">
+            <tr><td colspan="5" class="empty">Sin datos todavía.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>La página llama a <code>/api/precios?date=YYYY-MM-DD</code> (servidor local) para evitar CORS con ESIOS. El token se configura en <code>configuracion.json</code>.</p>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

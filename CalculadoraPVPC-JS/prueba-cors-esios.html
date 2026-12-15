@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba CORS ESIOS</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; line-height: 1.4; }
+    h1 { font-size: 22px; margin-bottom: 8px; }
+    .muted { color: #555; }
+    .row { margin: 12px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input { width: 100%; max-width: 520px; padding: 8px; font-size: 14px; }
+    button { padding: 10px 14px; font-size: 14px; cursor: pointer; }
+    pre { background: #f5f5f5; border: 1px solid #ddd; padding: 12px; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+    .ok { color: #0a6b2d; font-weight: 700; }
+    .err { color: #b00020; font-weight: 700; }
+    .warn { color: #8a4b00; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Prueba de acceso directo a ESIOS desde el navegador</h1>
+  <p class="muted">
+    Esta página intenta hacer <code>fetch()</code> directo a ESIOS desde el navegador (sin Node).
+    Sirve para comprobar si el navegador lo bloquea por CORS.
+  </p>
+
+  <div class="row">
+    <label for="date">Fecha (YYYY-MM-DD)</label>
+    <input id="date" value="2026-05-01">
+  </div>
+  <div class="row">
+    <label for="token">Token ESIOS (opcional; para probar si el endpoint lo exige)</label>
+    <input id="token" placeholder="Pega aquí tu token si quieres probar con autenticación">
+  </div>
+  <div class="row">
+    <button id="btn">Probar petición</button>
+  </div>
+
+  <p id="status" class="muted">Sin probar todavía.</p>
+  <h3>URL</h3>
+  <pre id="url"></pre>
+  <h3>Resultado</h3>
+  <pre id="out"></pre>
+
+  <script>
+    const statusEl = document.getElementById('status');
+    const outEl = document.getElementById('out');
+    const urlEl = document.getElementById('url');
+
+    function setStatus(msg, cls) {
+      statusEl.className = cls || 'muted';
+      statusEl.textContent = msg;
+    }
+
+    document.getElementById('btn').addEventListener('click', async () => {
+      const date = document.getElementById('date').value.trim();
+      const token = document.getElementById('token').value.trim();
+      const url = `https://api.esios.ree.es/archives/70/download_json?locale=es&date=${encodeURIComponent(date)}`;
+      urlEl.textContent = url;
+      outEl.textContent = '';
+      setStatus('Probando...', 'warn');
+
+      const headers = { 'Accept': 'application/json' };
+      if (token) {
+        headers['x-api-key'] = token; // prueba simple; algunos endpoints usan este header
+        headers['Authorization'] = `Token token="${token}"`;
+      }
+
+      try {
+        const resp = await fetch(url, { method: 'GET', headers, mode: 'cors' });
+        const text = await resp.text();
+        let parsed = null;
+        try { parsed = JSON.parse(text); } catch {}
+        const summary = {
+          ok: resp.ok,
+          status: resp.status,
+          statusText: resp.statusText,
+          contentType: resp.headers.get('content-type'),
+          pvpcCount: parsed && Array.isArray(parsed.PVPC) ? parsed.PVPC.length : null,
+          bodyPreview: text.slice(0, 800)
+        };
+        outEl.textContent = JSON.stringify(summary, null, 2);
+        if (resp.ok) {
+          setStatus('La petición funcionó desde el navegador. No hubo bloqueo CORS en este caso.', 'ok');
+        } else {
+          setStatus(`El navegador recibió respuesta HTTP ${resp.status} (no fue bloqueo CORS, fue respuesta del servidor).`, 'warn');
+        }
+      } catch (err) {
+        // Browser CORS/network errors usually surface as TypeError: Failed to fetch
+        outEl.textContent = [
+          'Error capturado en JavaScript:',
+          String(err),
+          '',
+          'name: ' + (err && err.name),
+          'message: ' + (err && err.message),
+          '',
+          'Nota: en navegador, un bloqueo CORS suele aparecer como "TypeError: Failed to fetch" (o similar).',
+          'Abre las herramientas de desarrollador (F12) > Consola/Red para ver el detalle real (CORS, preflight, etc.).'
+        ].join('\n');
+        setStatus('Falló la petición desde el navegador. Muy probablemente bloqueo CORS (o red). Mira la consola F12 para confirmarlo.', 'err');
+      }
+    });
+  </script>
+</body>
+</html>

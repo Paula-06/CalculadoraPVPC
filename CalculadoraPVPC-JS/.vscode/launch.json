@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Calculadora PVPC (Node)",
+      "program": "${workspaceFolder}/server.js",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "ESIOS_TOKEN": "PEGA_AQUI_TU_TOKEN",
+        "PORT": "3000"
+      }
+    }
+  ]
+}
