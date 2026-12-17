@@ -230,7 +230,27 @@ textarea:focus, input:focus, button:focus {
   border-radius: 10px;
   background: #fff;
 }
-.table-wrap-tall { max-height: 420px; }
+.table-wrap-tall { max-height: 320px; }
+.details-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  padding: 4px 0;
+}
+.details-summary::-webkit-details-marker { display: none; }
+.details-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f3a2a;
+}
+.details-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+details#detalleHorasBox[open] .details-summary { margin-bottom: 10px; }
 table {
   width: 100%;
   border-collapse: collapse;

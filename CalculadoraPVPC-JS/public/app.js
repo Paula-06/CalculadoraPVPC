@@ -621,6 +621,10 @@
     }
     els.tablaHoras.appendChild(frag);
 
+    // Mantener el detalle por hora plegado para que no ocupe tanto espacio.
+    const detalleBox = document.getElementById('detalleHorasBox');
+    if (detalleBox) detalleBox.open = false;
+
     els.btnDescargar.disabled = false;
 
     const baseMsg = `Cálculo completado: ${r.consumosCount} horas, ${formatNumber(r.totalKwh, 3, 3)} kWh, total PVPC ${formatEur(r.totalEur)}.`;
@@ -641,6 +645,8 @@
     els.tablaDias.innerHTML = '<tr><td colspan="5" class="empty">Sin datos todavía.</td></tr>';
     els.tablaHoras.innerHTML = '<tr><td colspan="5" class="empty">Sin datos todavía.</td></tr>';
     els.btnDescargar.disabled = true;
+    const detalleBox = document.getElementById('detalleHorasBox');
+    if (detalleBox) detalleBox.open = false;
   }
 
   function downloadCsv() {
@@ -692,6 +698,9 @@
       resetResultado();
     } catch (err) {
       showStatus(`No se pudo leer el archivo: ${err.message}`, 'error');
+    } finally {
+      // Permite volver a seleccionar el mismo archivo si hace falta.
+      els.csvFile.value = '';
     }
   });
 

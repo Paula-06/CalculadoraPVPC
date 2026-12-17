@@ -97,24 +97,29 @@
     </section>
 
     <section class="card">
-      <h2>4. Detalle por hora</h2>
-      <p class="hint">Se muestra después del cálculo. Si hay muchas filas, desplázate dentro de la tabla.</p>
-      <div class="table-wrap table-wrap-tall">
-        <table>
-          <thead>
-            <tr>
-              <th>Fecha</th>
-              <th>Hora</th>
-              <th>Consumo (kWh)</th>
-              <th>Precio ESIOS (€/kWh)</th>
-              <th>Coste hora (€)</th>
-            </tr>
-          </thead>
-          <tbody id="tablaHoras">
-            <tr><td colspan="5" class="empty">Sin datos todavía.</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <details id="detalleHorasBox">
+        <summary class="details-summary">
+          <span class="details-title">4. Detalle por hora</span>
+          <span class="details-meta">Pulsa para mostrar/ocultar</span>
+        </summary>
+        <p class="hint">Se muestra después del cálculo. Si hay muchas filas, desplázate dentro de la tabla.</p>
+        <div class="table-wrap table-wrap-tall">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Consumo (kWh)</th>
+                <th>Precio ESIOS (€/kWh)</th>
+                <th>Coste hora (€)</th>
+              </tr>
+            </thead>
+            <tbody id="tablaHoras">
+              <tr><td colspan="5" class="empty">Sin datos todavía.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
 
     <footer class="footer">
